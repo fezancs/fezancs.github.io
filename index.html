@@ -148,13 +148,39 @@ section { padding: 110px 0 20px; position: relative; }
 .float-card .k { color: var(--teal); font-weight: 600; }
 .float-card.b .k { color: var(--amber); }
 @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-.poly { fill: color-mix(in srgb, var(--teal) 14%, transparent); stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.4s ease forwards; }
-.poly.alt { stroke: var(--amber); fill: color-mix(in srgb, var(--amber) 12%, transparent); }
+.poly { fill: rgba(52, 211, 180, .16); stroke: #34d3b4; stroke-width: 2.2; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.2s ease forwards; }
+.poly.alt { stroke: #f2b544; fill: rgba(242, 181, 68, .14); }
 .corner { fill: var(--ink); opacity: 0; animation: pop .4s ease forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes pop { to { opacity: .9; } }
 .scan { animation: scan 6s linear infinite; }
-@keyframes scan { from { transform: translateY(-40px); } to { transform: translateY(520px); } }
+@keyframes scan { from { transform: translateY(-44px); } to { transform: translateY(560px); } }
+
+/* ---------- real imagery ---------- */
+.compare-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 18px; }
+.compare { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 1 / 1; border: 1px solid var(--line); background: var(--bg-2); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; --pos: 50%; }
+.compare img, .compare svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.compare svg { clip-path: inset(0 0 0 var(--pos)); }
+.compare svg polygon { fill: rgba(52, 211, 180, .18); stroke: #34d3b4; stroke-width: 2.2; stroke-linejoin: round; }
+.compare svg .shade { fill: #06101d; opacity: .22; stroke: none; }
+.cmp-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; box-shadow: 0 0 0 1px rgba(6,16,29,.25); }
+.cmp-handle span { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #0b1220; transform: translate(-50%, -50%); box-shadow: 0 4px 14px rgba(0,0,0,.35); display: grid; place-items: center; }
+.cmp-handle svg { position: static; width: 20px; height: 20px; clip-path: none; }
+.cmp-label { position: absolute; top: 12px; font-size: .76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(6,16,29,.72); color: #fff; pointer-events: none; }
+.cmp-label.l { left: 12px; } .cmp-label.r { right: 12px; color: #6ee7cf; }
+.city-stat { display: flex; gap: 22px; flex-wrap: wrap; padding-top: 14px; border-top: 1px dashed var(--line-2); }
+.city-stat b { display: block; font-family: var(--display); font-size: 1.5rem; color: var(--ink); }
+.city-stat span { color: var(--muted); font-size: .8rem; }
+.key { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .85rem; }
+.key i { width: 16px; height: 12px; border-radius: 3px; border: 2px solid #34d3b4; background: rgba(52,211,180,.18); }
+.figure { padding: 14px; margin-top: 16px; }
+.figure img { border-radius: 12px; width: 100%; height: auto; background: #fff; }
+.figure figcaption { color: var(--muted); font-size: .92rem; margin-top: 12px; padding: 0 6px 4px; }
+.figure figcaption b { color: var(--ink); font-weight: 600; }
+.credits { color: var(--dim); font-size: .8rem; margin-top: 14px; }
+.project .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.compare:focus-within { outline: 3px solid color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: 3px; }
+@media (max-width: 980px) { .compare-wrap { grid-template-columns: 1fr; } }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 64px; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 20px 20px 18px; box-shadow: var(--shadow-1); }
@@ -345,6 +371,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
   <a class="brand" href="#top"><img src="assets/photo.jpg" alt="">Fezan Rasool</a>
   <a class="link" href="#pipeline">Research</a>
   <a class="link" href="#thesis">Thesis</a>
+  <a class="link" href="#imagery">Imagery</a>
   <a class="link" href="#publications">Publications</a>
   <a class="link" href="#projects">Projects</a>
   <a class="link" href="#experience">Experience</a>
@@ -381,23 +408,18 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
 
         <div class="hero-visual" aria-hidden="true">
           <div class="tile">
-            <svg viewBox="0 0 480 480" id="heroTile">
+            <svg viewBox="0 0 512 512" id="heroTile">
               <defs>
-                <pattern id="px" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="none"/><circle cx="1" cy="1" r="1" fill="var(--grid-dot)"/></pattern>
-                <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--teal)" stop-opacity="0"/><stop offset="1" stop-color="var(--teal)" stop-opacity=".22"/></linearGradient>
+                <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d3b4" stop-opacity="0"/><stop offset="1" stop-color="#34d3b4" stop-opacity=".28"/></linearGradient>
               </defs>
-              <rect width="480" height="480" fill="var(--bg-2)"/>
-              <rect width="480" height="480" fill="url(#px)"/>
-              <!-- roads -->
-              <path d="M0 170 L480 150" stroke="var(--line-2)" stroke-width="16"/>
-              <path d="M0 360 L480 340" stroke="var(--line-2)" stroke-width="12"/>
-              <path d="M210 0 L240 480" stroke="var(--line-2)" stroke-width="14"/>
-              <path d="M400 0 L420 480" stroke="var(--line-2)" stroke-width="8"/>
+              <rect width="512" height="512" fill="var(--bg-2)"/>
+              <image href="assets/real/whu.jpg" width="512" height="512" preserveAspectRatio="xMidYMid slice"/>
+              <rect width="512" height="512" fill="#06101d" opacity=".16"/>
               <g id="polys"></g>
-              <rect class="scan" x="0" y="0" width="480" height="40" fill="url(#scanG)"/>
+              <rect class="scan" x="0" y="0" width="512" height="44" fill="url(#scanG)"/>
             </svg>
           </div>
-          <div class="float-card a"><span class="k">SatMQ-Former</span><b>92.3% IoU on WHU</b>submitted to ICASSP 2027</div>
+          <div class="float-card a"><span class="k">HMBR-Net prediction</span><b id="heroCount">Buildings traced</b>real aerial tile, Christchurch</div>
           <div class="float-card b"><span class="k">South Asia Buildings</span><b>127,483 footprints</b>six cities, four countries</div>
         </div>
       </div>
@@ -486,6 +508,36 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
     </div>
   </section>
 
+  <!-- ======================= REAL IMAGERY ======================= -->
+  <section id="imagery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">On real imagery</span>
+        <h2>Real cities, traced<br>building by building.</h2>
+        <p class="lede">Drag across the tile to compare a raw aerial image with the building footprints my model predicts. These are HMBR-Net outputs from my thesis on public benchmark imagery, not illustrations.</p>
+      </div>
+      <div class="panel reveal">
+        <div class="tabs" role="tablist" aria-label="Benchmark city" id="cityTabs"></div>
+        <div class="compare-wrap">
+          <div class="compare" id="compare">
+            <img id="cmpImg" src="assets/real/whu.jpg" alt="Aerial image of a suburban area" width="512" height="512">
+            <svg id="cmpSvg" viewBox="0 0 512 512" aria-hidden="true"></svg>
+            <div class="cmp-handle"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+            <span class="cmp-label l">Aerial image</span><span class="cmp-label r">Predicted footprints</span>
+            <label class="sr-only" for="cmpRange">Reveal predicted footprints</label>
+            <input class="sr-only" type="range" id="cmpRange" min="0" max="100" value="50">
+          </div>
+          <aside class="detail" id="cityInfo" aria-live="polite"></aside>
+        </div>
+      </div>
+      <figure class="card figure reveal">
+        <img src="assets/real/jstars-yolo-figure.jpg" alt="Grid of aerial images from Inria, Massachusetts, WHU and South Asia showing YOLOv8 building detections with and without the structural loss" width="1400" height="949" loading="lazy">
+        <figcaption><b>Published in IEEE JSTARS 2025.</b> YOLOv8 building detections on Inria, Massachusetts, WHU and South Asia imagery: input (row 1), baseline (row 2), with the corner-point term (row 3) and with all four structural terms (row 4). Red markers show buildings the baseline missed. Reproduced from my paper under CC BY 4.0.</figcaption>
+      </figure>
+      <p class="credits">Imagery: WHU Building Dataset (Ji et al., 2019; Christchurch, New Zealand), Inria Aerial Image Labeling Dataset (Maggiori et al., 2017) and Massachusetts Buildings Dataset (Mnih, 2013; Boston, USA). Footprints are model predictions and may contain errors.</p>
+    </div>
+  </section>
+
   <!-- ======================= PUBLICATIONS ======================= -->
   <section id="publications">
     <div class="wrap">
@@ -556,6 +608,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
   <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 
+<script src="assets/real/footprints.js"></script>
 <script>
 (function () {
   "use strict";
@@ -606,19 +659,20 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
     [[264,382],[380,374],[386,452],[270,460]], [[440,380],[472,378],[474,452],[442,454]]
   ];
   var g = document.getElementById("polys"), ns = "http://www.w3.org/2000/svg";
-  polys.forEach(function (p, i) {
+  var FP = window.FOOTPRINTS || null;
+  var heroPolys = (FP && FP.whu) ? FP.whu.slice() : polys.map(function (p) { return p.map(function (q) { return q.join(","); }).join(" "); });
+  function topY(pts) { return Math.min.apply(null, pts.split(" ").map(function (q) { return +q.split(",")[1]; })); }
+  heroPolys.sort(function (a, b) { return topY(a) - topY(b); });
+  heroPolys.forEach(function (pts, i) {
     var el = document.createElementNS(ns, "polygon");
-    el.setAttribute("points", p.map(function (q) { return q.join(","); }).join(" "));
-    el.setAttribute("class", "poly" + (i % 4 === 2 ? " alt" : ""));
-    el.style.animationDelay = (0.25 + i * 0.22) + "s";
+    el.setAttribute("points", pts);
+    el.setAttribute("pathLength", "100");
+    el.setAttribute("class", "poly");
+    el.style.animationDelay = (0.3 + topY(pts) / 512 * 3.4) + "s";
     g.appendChild(el);
-    p.forEach(function (q) {
-      var c = document.createElementNS(ns, "circle");
-      c.setAttribute("cx", q[0]); c.setAttribute("cy", q[1]); c.setAttribute("r", 3.2);
-      c.setAttribute("class", "corner"); c.style.animationDelay = (1.2 + i * 0.22) + "s";
-      g.appendChild(c);
-    });
   });
+  var heroCount = document.getElementById("heroCount");
+  if (heroCount && FP && FP.whu) heroCount.textContent = FP.whu.length + " buildings traced";
 
   /* ---------------- marquee ---------------- */
   var tools = ["PyTorch","TensorFlow","Segment Anything + LoRA","DETR","YOLO","DeepLabv3","UNet","GDAL","Rasterio","GeoPandas","Shapely","Xarray","Google Earth Engine","Sentinel-1/2","Landsat","QGIS","ArcGIS Pro","ESA SNAP","Docker","Kubernetes","Terraform","MLflow","Weights & Biases","DVC","Airflow","Spark","AWS","GCP","Azure","LangGraph","RAG"];
@@ -770,6 +824,45 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
   window.addEventListener("resize", drawWires);
   renderView("research");
 
+  /* ---------------- real imagery compare ---------------- */
+  var cities = [
+    { id: "whu", tab: "WHU · Christchurch", name: "WHU aerial", res: "0.3 m", d: "Suburban Christchurch with detached houses, trees over roofs and long shadows. The model has to separate every house from its garden and from its neighbours." },
+    { id: "inria", tab: "Inria · dense blocks", name: "Inria aerial", res: "0.3 m", d: "Dense blocks of terraced houses that touch each other: the hardest case for drawing a separate outline around every building." },
+    { id: "mass", tab: "Massachusetts · Boston", name: "Massachusetts", res: "1.0 m", d: "Boston's waterfront at a coarser resolution, with small buildings next to piers, parking lots and open water, where false alarms are easy to make." }
+  ];
+  var cmp = document.getElementById("compare"), cmpImg = document.getElementById("cmpImg"), cmpSvg = document.getElementById("cmpSvg"),
+      cmpRange = document.getElementById("cmpRange"), cityInfo = document.getElementById("cityInfo"), cityTabs = document.getElementById("cityTabs");
+  function setPos(p) { p = Math.max(0, Math.min(100, p)); cmp.style.setProperty("--pos", p + "%"); cmpRange.value = Math.round(p); }
+  function showCity(c) {
+    var list = (FP && FP[c.id]) || [];
+    cmpImg.src = "assets/real/" + c.id + ".jpg";
+    cmpImg.alt = "Aerial image from the " + c.name + " benchmark";
+    cmpSvg.innerHTML = '<rect class="shade" width="512" height="512"/>' + list.map(function (pts) { return '<polygon points="' + pts + '"/>'; }).join("");
+    cityInfo.innerHTML = '<span class="kicker"></span><h3></h3><p></p><div class="key"><i></i>Footprint predicted by HMBR-Net</div>' +
+      '<div class="city-stat"><div><b>' + list.length + '</b><span>buildings on this tile</span></div><div><b>' + c.res + '</b><span>per pixel</span></div><div><b>512²</b><span>pixel tile</span></div></div>';
+    cityInfo.querySelector(".kicker").textContent = c.name + " benchmark";
+    cityInfo.querySelector("h3").textContent = list.length + " buildings, one tile";
+    cityInfo.querySelector("p").textContent = c.d;
+    cityTabs.querySelectorAll(".tab").forEach(function (t) { t.setAttribute("aria-selected", t.dataset.city === c.id ? "true" : "false"); });
+  }
+  cities.forEach(function (c) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab");
+    b.dataset.city = c.id; b.textContent = c.tab;
+    b.addEventListener("click", function () { showCity(c); });
+    cityTabs.appendChild(b);
+  });
+  var dragging = false;
+  function fromEvent(e) { var r = cmp.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); }
+  cmp.addEventListener("pointerdown", function (e) {
+    dragging = true;
+    try { cmp.setPointerCapture(e.pointerId); } catch (x) {}
+    if (e.pointerType === "mouse") fromEvent(e);
+  });
+  cmp.addEventListener("pointermove", function (e) { if (dragging) fromEvent(e); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (t) { cmp.addEventListener(t, function () { dragging = false; }); });
+  cmpRange.addEventListener("input", function () { setPos(+cmpRange.value); });
+  showCity(cities[0]); setPos(50);
+
   /* ---------------- publications ---------------- */
   var SCHOLAR = "https://scholar.google.com/citations?user=oysaCJAAAAAJ";
   var pubs = [
@@ -833,7 +926,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
       '<g font-family="Instrument Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle"><text x="160" y="54" fill="var(--teal)">plan</text><text x="80" y="114" fill="var(--amber)">RAG</text><text x="240" y="114" fill="var(--amber)">tools</text><text x="160" y="164" fill="var(--coral)">eval</text></g></svg>'
   };
   var projects = [
-    { cat: "geo", label: "GeoAI · open source", art: "footprints", t: "HouseBoundaryPrediction", d: "Official PyTorch code for the structural-constraint loss in my IEEE JSTARS 2025 paper, for any segmentation backbone.", links: [["View code", "https://github.com/CVLABLUMS/HouseBoundaryPrediction"]] },
+    { cat: "geo", label: "GeoAI · open source", art: "footprints", img: "assets/real/southasia-structural.jpg", alt: "Aerial image of a South Asian neighbourhood with green building detections from YOLOv8 trained with the structural loss", t: "HouseBoundaryPrediction", d: "Official PyTorch code for the structural-constraint loss in my IEEE JSTARS 2025 paper, for any segmentation backbone. Pictured: YOLOv8 with the loss on South Asia imagery, from the paper.", links: [["View code", "https://github.com/CVLABLUMS/HouseBoundaryPrediction"]] },
     { cat: "geo", label: "GeoAI tool", art: "satview", t: "SatView", d: "Viewing and correcting house boundary coordinates against four years of Esri Wayback satellite imagery, with duplicate resolution and draggable corners. Built with FastAPI, SQLite and Leaflet.", links: [["View code", "https://github.com/fezancs/satview"]] },
     { cat: "geo", label: "Remote sensing research", art: "kilns", t: "Brick kilns at national scale", d: "With researchers at the University of Oxford: detecting brick kilns across more than 1.3 million satellite tiles with graph, foundation and remote sensing models.", links: [["Read on arXiv", "https://arxiv.org/abs/2602.13350"]] },
     { cat: "cv", label: "Computer vision research", art: "trash", t: "Trash detection on water channels", d: "Detection and segmentation of floating trash in urban canals from IoT camera nodes, on a dataset of more than 48,450 annotated objects (ICONIP 2021).", links: [["Google Scholar", SCHOLAR]] },
@@ -852,7 +945,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
   projects.forEach(function (p) {
     var el = document.createElement("article"); el.className = "project"; el.dataset.cat = p.cat;
     var links = p.links.length ? p.links.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + ' →</a>'; }).join("") : '<span class="muted">Client work, code not public</span>';
-    el.innerHTML = '<div class="art" aria-hidden="true">' + art[p.art] + '</div><div class="body"><span class="cat">' + p.label + '</span><h3>' + p.t + '</h3><p>' + p.d + '</p><div class="links">' + links + '</div></div>';
+    el.innerHTML = (p.img ? '<div class="art"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy" width="640" height="400"></div>' : '<div class="art" aria-hidden="true">' + art[p.art] + '</div>') + '<div class="body"><span class="cat">' + p.label + '</span><h3>' + p.t + '</h3><p>' + p.d + '</p><div class="links">' + links + '</div></div>';
     pg.appendChild(el);
   });
   function filterProjects() { pg.querySelectorAll(".project").forEach(function (el) { el.hidden = !(projFilter === "all" || el.dataset.cat === projFilter); }); }
@@ -894,7 +987,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
 
   /* ---------------- active nav + to-top ---------------- */
   var links = document.querySelectorAll(".nav a.link"), toTop = document.getElementById("toTop"), ring = toTop.querySelector("circle");
-  var sections = ["pipeline", "thesis", "publications", "projects", "experience"].map(function (id) { return document.getElementById(id); });
+  var sections = ["pipeline", "thesis", "imagery", "publications", "projects", "experience"].map(function (id) { return document.getElementById(id); });
   function onScroll() {
     var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
     toTop.classList.toggle("show", y > 600);
